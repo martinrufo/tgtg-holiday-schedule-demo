@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holiday schedule · Store portal prototype</title>
+<title>Festive holiday schedule · Store portal prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;900&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,6 +18,8 @@
     --mint-soft: #d9f4ea;
     --coral: #f2715a;
     --coral-soft: #fde3dd;
+    --amber: #f6c34a;
+    --amber-soft: #fdf1cf;
     --line: #e7dfcc;
     --muted: #6b7a78;
     --ink: #1c2b2a;
@@ -35,48 +37,52 @@
   h1, h2, h3 { font-family: "Barlow Semi Condensed", sans-serif; margin: 0; letter-spacing: 0.01em; }
   button, select, input { font: inherit; color: inherit; }
 
-  .banner {
-    background: var(--teal-ink); color: #cfe9e3; font-size: 13px;
-    text-align: center; padding: 6px 12px;
-  }
-  header.top {
-    background: var(--teal); color: #fff;
-    padding: 18px 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-  }
+  .banner { background: var(--teal-ink); color: #cfe9e3; font-size: 13px; text-align: center; padding: 6px 12px; }
+  header.top { background: var(--teal); color: #fff; padding: 18px 28px; display: flex; align-items: center; gap: 24px; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: "Barlow Semi Condensed"; font-weight: 900; font-size: 22px; }
   .brand-mark { width: 34px; height: 34px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; color: var(--teal-ink); font-size: 15px; }
   .brand small { font-family: Rubik; font-weight: 400; font-size: 13px; opacity: .75; margin-left: 4px; }
-  .store-pick { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-  .store-pick label { font-size: 13px; opacity: .8; }
-  .store-pick select {
-    background: var(--teal-dark); border: 1px solid #2c7f7c; color: #fff;
-    border-radius: 10px; padding: 8px 12px; min-width: 260px;
-  }
 
   main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 120px; }
-  .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+  .intro { margin-bottom: 22px; }
   .intro h1 { font-size: 40px; font-weight: 900; color: var(--teal); line-height: 1; }
-  .intro p { margin: 8px 0 0; color: var(--muted); max-width: 560px; }
+  .intro p { margin: 8px 0 0; color: var(--muted); max-width: 620px; }
 
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
-  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .store-pick { margin-left: 0; width: 100%; } .store-pick select { flex: 1; min-width: 0; } }
+  .col { display: grid; gap: 16px; min-width: 0; }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
   .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
   .card-pad { padding: 20px; }
+  .card h2 { font-size: 20px; font-weight: 700; color: var(--teal-ink); }
+  .muted { color: var(--muted); font-size: 13px; }
+
+  /* Email */
+  .email-row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+  .email-row label { flex: 1; min-width: 240px; display: grid; gap: 6px; font-weight: 500; }
+  .field { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; width: 100%; }
+  .field:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+  .field.invalid { border-color: var(--coral); background: #fff7f5; }
+  .err { color: #b23a23; font-size: 13px; min-height: 18px; margin-top: 4px; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+  /* Holiday picker */
+  .hol-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .hol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .hol {
+    border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 12px; text-align: left;
+    cursor: pointer; display: grid; gap: 2px; position: relative; transition: border-color .12s, background .12s;
+  }
+  .hol:hover { border-color: var(--teal); }
+  .hol b { font-weight: 600; font-size: 14px; }
+  .hol span { font-size: 12px; color: var(--muted); }
+  .hol.on { background: var(--coral-soft); border-color: var(--coral); }
+  .hol.on::after { content: "✓"; position: absolute; top: 8px; right: 10px; color: var(--coral); font-weight: 600; }
+  .hol:disabled { opacity: .45; cursor: default; border-color: var(--line); }
+  .hol-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
   /* Calendar */
-  .cal-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-  .cal-head h2 { font-size: 20px; font-weight: 700; }
-  .cal-head .spacer { flex: 1; }
-  .icon-btn {
-    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fff;
-    cursor: pointer; display: grid; place-items: center;
-  }
-  .icon-btn:hover { border-color: var(--teal); }
-  .icon-btn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
-  .text-btn { background: none; border: 0; color: var(--teal); font-weight: 500; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
-  .text-btn:hover { background: var(--mint-soft); }
-
+  .cal-head { padding: 16px 20px; border-bottom: 1px solid var(--line); }
   .months { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 20px; touch-action: none; user-select: none; -webkit-user-select: none; }
   @media (max-width: 640px) { .months { grid-template-columns: 1fr; } }
   .month h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--teal-ink); }
@@ -92,13 +98,13 @@
   .day:active { transform: scale(.96); }
   .day:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
   .day.empty { visibility: hidden; }
+  .day.festive { background: var(--amber-soft); }
   .day.today::before { content: ""; position: absolute; top: 5px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
-  .day .hol { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
-  .day.past, .day.no-pickup { background: transparent; color: #b5bdbb; cursor: default; }
-  .day.past:hover, .day.no-pickup:hover { border-color: transparent; }
-  .day.no-pickup { text-decoration: line-through; text-decoration-color: #d4d9d8; }
+  .day .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+  .day.past { background: transparent; color: #b5bdbb; cursor: default; }
+  .day.past:hover { border-color: transparent; }
   .day.closed { background: var(--coral); color: #fff; }
-  .day.closed .hol { background: #fff; }
+  .day.closed .dot { background: #fff; }
   .day.closed.unsaved { box-shadow: inset 0 0 0 2px var(--teal-ink); }
   .day.removed { box-shadow: inset 0 0 0 2px var(--coral); }
 
@@ -107,38 +113,26 @@
   .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
   .tip { margin: 0 20px 20px; padding: 10px 14px; background: var(--mint-soft); border-radius: 10px; font-size: 13px; color: var(--teal-ink); }
 
-  /* Side panel */
-  .side { display: grid; gap: 16px; }
+  /* Side */
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .stat { background: var(--teal); color: #fff; border-radius: var(--radius); padding: 16px; }
   .stat.alt { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
   .stat b { display: block; font-family: "Barlow Semi Condensed"; font-weight: 900; font-size: 34px; line-height: 1; }
   .stat span { font-size: 13px; opacity: .85; }
-  .side h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--teal-ink); }
-
-  .quick { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px;
-    font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
-  }
-  .chip:hover { border-color: var(--teal); }
-  .chip.on { background: var(--coral-soft); border-color: var(--coral); color: #8a2c1c; }
-  .chip small { color: var(--muted); }
-  .chip.on small { color: #b0503e; }
-  .muted { color: var(--muted); font-size: 13px; }
+  .side h2 { font-size: 18px; margin-bottom: 10px; }
 
   .range-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .range-form label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
-  .range-form input, .range-form select, .field {
-    border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; width: 100%;
-  }
+  .range-form input, .range-form select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; width: 100%; }
   .range-form .full { grid-column: 1 / -1; }
 
   .btn { border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
   .btn-primary { background: var(--teal); color: #fff; }
   .btn-primary:hover { background: var(--teal-dark); }
   .btn-ghost { background: transparent; color: var(--teal); border: 1px solid var(--teal); }
+  .btn-ghost:hover { background: var(--mint-soft); }
   .btn-light { background: #fff; color: var(--teal-ink); }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
 
   .closures { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .closures li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
@@ -147,13 +141,17 @@
   .closures select { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 13px; background: #fafaf6; }
   .x { border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 18px; line-height: 1; padding: 4px 6px; border-radius: 6px; }
   .x:hover { background: var(--coral-soft); color: var(--coral); }
-  .empty-state { text-align: center; padding: 18px 8px; color: var(--muted); font-size: 14px; }
+  .empty-state { text-align: center; padding: 18px 8px; color: var(--muted); font-size: 14px; border: 0 !important; }
 
+  .internal { border: 1px dashed #9aa7a5; background: #f3f5f4; }
+  .internal-tag {
+    display: inline-block; background: var(--teal-ink); color: #fff; font-size: 11px; font-weight: 600;
+    letter-spacing: .04em; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
+  }
   details.payload { font-size: 13px; }
   details.payload summary { cursor: pointer; color: var(--teal); font-weight: 500; }
-  details.payload pre { background: var(--teal-ink); color: #cdeee5; padding: 12px; border-radius: 10px; overflow: auto; max-height: 260px; font-size: 12px; }
+  details.payload pre { background: var(--teal-ink); color: #cdeee5; padding: 12px; border-radius: 10px; overflow: auto; max-height: 280px; font-size: 12px; }
 
-  /* Save bar */
   .savebar {
     position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 140%);
     background: var(--teal-ink); color: #fff; border-radius: 999px; padding: 10px 10px 10px 22px;
@@ -162,11 +160,13 @@
   }
   .savebar.show { transform: translate(-50%, 0); }
   .savebar .btn-ghost { color: #fff; border-color: #5f8f8c; }
+  .savebar .btn-ghost:hover { background: rgba(255,255,255,.08); }
   .toast {
     position: fixed; top: 20px; left: 50%; transform: translate(-50%, -160%); background: var(--mint); color: var(--teal-ink);
-    padding: 10px 18px; border-radius: 999px; font-weight: 500; transition: transform .25s; z-index: 11;
+    padding: 10px 18px; border-radius: 999px; font-weight: 500; transition: transform .25s; z-index: 11; text-align: center; max-width: calc(100% - 24px);
   }
   .toast.show { transform: translate(-50%, 0); }
+  .toast.warn { background: var(--coral); color: #fff; }
 </style>
 </head>
 <body>
@@ -174,49 +174,55 @@
 
 <header class="top">
   <div class="brand"><div class="brand-mark">TG</div>Store portal <small>prototype</small></div>
-  <div class="store-pick">
-    <label for="store">Store</label>
-    <select id="store"></select>
-  </div>
 </header>
 
 <main>
   <div class="intro">
-    <div>
-      <h1>Holiday schedule</h1>
-      <p>Mark the days your store won't supply Surprise Bags. Customers won't be able to reserve on those days, and your regular schedule resumes afterwards.</p>
-    </div>
+    <h1>Festive holiday schedule</h1>
+    <p>Tell us which days over Christmas and New Year your store won't supply Surprise Bags. Customers won't be able to reserve on those days, and your regular schedule resumes afterwards.</p>
   </div>
 
   <div class="layout">
-    <section class="card" aria-label="Calendar">
-      <div class="cal-head">
-        <button class="icon-btn" id="prev" aria-label="Previous month">&#8249;</button>
-        <button class="icon-btn" id="next" aria-label="Next month">&#8250;</button>
-        <h2 id="range-label"></h2>
-        <div class="spacer"></div>
-        <button class="text-btn" id="today-btn">Today</button>
-      </div>
-      <div class="months" id="months"></div>
-      <div class="legend">
-        <span><i class="sw" style="background:#f6f3ea"></i>Regular pickup day</span>
-        <span><i class="sw" style="background:var(--coral)"></i>Not supplying</span>
-        <span><i class="sw" style="background:transparent;border:1px dashed #cfd5d4"></i>No pickup scheduled</span>
-        <span><i class="sw" style="background:var(--coral);width:6px;height:6px;border-radius:50%"></i>Public holiday</span>
-      </div>
-      <div class="tip">Tip: click a day to toggle it, or press and drag across several days to mark a whole period.</div>
-    </section>
+    <div class="col">
+      <section class="card card-pad" aria-labelledby="email-h">
+        <h2 id="email-h" style="margin-bottom:10px">Your store</h2>
+        <div class="email-row">
+          <label for="email">Store account email
+            <input class="field" type="email" id="email" placeholder="manager@yourstore.com" autocomplete="email" required aria-describedby="email-err email-hint">
+          </label>
+        </div>
+        <div class="err" id="email-err" aria-live="polite"></div>
+        <div class="hint" id="email-hint">Use the email you sign in to the store portal with, so we can match the schedule to your store.</div>
+      </section>
 
-    <aside class="side">
+      <section class="card card-pad" aria-labelledby="hol-h">
+        <div class="hol-head">
+          <h2 id="hol-h">Christmas &amp; New Year days</h2>
+          <span class="muted">Tap the days you're not supplying</span>
+        </div>
+        <div class="hol-grid" id="quick"></div>
+        <div class="hol-actions">
+          <button class="btn btn-ghost btn-sm" id="whole-break">Not supplying 24 Dec – 1 Jan</button>
+          <button class="btn btn-ghost btn-sm" id="clear-all">Clear all</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Calendar">
+        <div class="cal-head"><h2 id="range-label"></h2></div>
+        <div class="months" id="months"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:#f6f3ea"></i>Supplying as usual</span>
+          <span><i class="sw" style="background:var(--amber-soft)"></i>Festive day</span>
+          <span><i class="sw" style="background:var(--coral)"></i>Not supplying</span>
+        </div>
+        <div class="tip">Closed on other days too? Click a day to toggle it, or press and drag across several days.</div>
+      </section>
+    </div>
+
+    <aside class="col side">
       <div class="stats">
         <div class="stat"><b id="stat-days">0</b><span>days not supplying</span></div>
-        <div class="stat alt"><b id="stat-bags">0</b><span>Surprise Bags paused (est.)</span></div>
-      </div>
-
-      <div class="card card-pad">
-        <h2>Public holidays</h2>
-        <p class="muted" id="hol-country" style="margin:-4px 0 10px"></p>
-        <div class="quick" id="quick"></div>
+        <div class="stat alt"><b id="stat-reopen">–</b><span>back to normal from</span></div>
       </div>
 
       <div class="card card-pad">
@@ -230,14 +236,15 @@
       </div>
 
       <div class="card card-pad">
-        <h2>Upcoming closures</h2>
+        <h2>Your closures</h2>
         <ul class="closures" id="closures"></ul>
       </div>
 
-      <div class="card card-pad">
+      <div class="card card-pad internal">
+        <div class="internal-tag">INTERNAL ONLY</div>
         <details class="payload">
           <summary>What would be sent to the backend</summary>
-          <p class="muted">Example request body for a future <code>PUT /stores/{id}/supply-exceptions</code> endpoint.</p>
+          <p class="muted">Not shown to stores. Example request body for a future <code>PUT /supply-exceptions</code> endpoint.</p>
           <pre id="payload"></pre>
         </details>
       </div>
@@ -250,103 +257,70 @@
   <button class="btn btn-ghost" id="discard">Discard</button>
   <button class="btn btn-light" id="save">Save schedule</button>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
-  // ---------- Example data (would come from the backend) ----------
-  const STORES = [
-    { id: "st_10421", name: "Bakery on Market St", city: "London", country: "GB", pickupDays: [1,2,3,4,5,6], bagsPerDay: 8 },
-    { id: "st_20877", name: "Green Grocer Nørrebro", city: "Copenhagen", country: "DK", pickupDays: [1,2,3,4,5,6,0], bagsPerDay: 12 },
-    { id: "st_31560", name: "Café du Coin", city: "Lyon", country: "FR", pickupDays: [2,3,4,5,6], bagsPerDay: 5 },
-    { id: "st_44902", name: "Corner Deli", city: "Chicago", country: "US", pickupDays: [1,2,3,4,5], bagsPerDay: 10 },
-  ];
-  const REASONS = ["Public holiday", "Store closed", "Staff holiday", "Renovation", "Other"];
-  const COUNTRY_NAMES = { GB: "United Kingdom", DK: "Denmark", FR: "France", US: "United States" };
+  const REASONS = ["Public holiday", "Store closed", "Staff holiday", "Other"];
   const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-  // ---------- Date helpers (local dates, keyed YYYY-MM-DD) ----------
+  // ---------- Dates (local, keyed YYYY-MM-DD) ----------
   const pad = n => String(n).padStart(2, "0");
   const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const parse = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d); };
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const today = new Date(); today.setHours(0,0,0,0);
   const todayKey = key(today);
-  const fmt = (d, opts) => d.toLocaleDateString("en-GB", opts);
+  const fmt = (d, o) => d.toLocaleDateString("en-GB", o);
   const fmtShort = k => fmt(parse(k), { weekday: "short", day: "numeric", month: "short" });
 
-  function easter(y) {
-    const a = y % 19, b = Math.floor(y/100), c = y % 100, d = Math.floor(b/4), e = b % 4,
-      f = Math.floor((b+8)/25), g = Math.floor((b-f+1)/3), h = (19*a+b-d-g+15) % 30,
-      i = Math.floor(c/4), k = c % 4, l = (32+2*e+2*i-h-k) % 7, m = Math.floor((a+11*h+22*l)/451),
-      month = Math.floor((h+l-7*m+114)/31), day = ((h+l-7*m+114) % 31) + 1;
-    return new Date(y, month-1, day);
-  }
-  const nthWeekday = (y, m, wd, n) => { const d = new Date(y, m, 1); const off = (wd - d.getDay() + 7) % 7; return new Date(y, m, 1 + off + (n-1)*7); };
-  const lastWeekday = (y, m, wd) => { const d = new Date(y, m+1, 0); return addDays(d, -((d.getDay() - wd + 7) % 7)); };
+  // The festive season we're planning: this December, or last December if it's already January
+  const Y = today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
+  const WINDOW_START = key(new Date(Y, 11, 1));
+  const WINDOW_END = key(new Date(Y + 1, 0, 31));
+  const FESTIVE = [
+    ["Christmas Eve", new Date(Y, 11, 24)],
+    ["Christmas Day", new Date(Y, 11, 25)],
+    ["Boxing Day", new Date(Y, 11, 26)],
+    ["New Year's Eve", new Date(Y, 11, 31)],
+    ["New Year's Day", new Date(Y + 1, 0, 1)],
+    ["Day after New Year",new Date(Y + 1, 0, 2)],
+    ["Epiphany", new Date(Y + 1, 0, 6)],
+  ].map(([name, d]) => ({ name, key: key(d) }));
+  const festiveName = Object.fromEntries(FESTIVE.map(f => [f.key, f.name]));
 
-  function holidaysFor(country, y) {
-    const E = easter(y), D = (m, d) => new Date(y, m, d);
-    const list = {
-      GB: [["New Year's Day", D(0,1)], ["Good Friday", addDays(E,-2)], ["Easter Monday", addDays(E,1)],
-           ["Early May bank holiday", nthWeekday(y,4,1,1)], ["Spring bank holiday", lastWeekday(y,4,1)],
-           ["Summer bank holiday", lastWeekday(y,7,1)], ["Christmas Day", D(11,25)], ["Boxing Day", D(11,26)]],
-      DK: [["Nytårsdag", D(0,1)], ["Skærtorsdag", addDays(E,-3)], ["Langfredag", addDays(E,-2)], ["2. påskedag", addDays(E,1)],
-           ["Kristi himmelfartsdag", addDays(E,39)], ["2. pinsedag", addDays(E,50)], ["Grundlovsdag", D(5,5)],
-           ["Juleaftensdag", D(11,24)], ["1. juledag", D(11,25)], ["2. juledag", D(11,26)], ["Nytårsaftensdag", D(11,31)]],
-      FR: [["Jour de l'an", D(0,1)], ["Lundi de Pâques", addDays(E,1)], ["Fête du Travail", D(4,1)], ["Victoire 1945", D(4,8)],
-           ["Ascension", addDays(E,39)], ["Lundi de Pentecôte", addDays(E,50)], ["Fête nationale", D(6,14)],
-           ["Assomption", D(7,15)], ["Toussaint", D(10,1)], ["Armistice", D(10,11)], ["Noël", D(11,25)]],
-      US: [["New Year's Day", D(0,1)], ["Martin Luther King Jr. Day", nthWeekday(y,0,1,3)], ["Memorial Day", lastWeekday(y,4,1)],
-           ["Juneteenth", D(5,19)], ["Independence Day", D(6,4)], ["Labor Day", nthWeekday(y,8,1,1)],
-           ["Thanksgiving", nthWeekday(y,10,4,4)], ["Christmas Day", D(11,25)]],
-    }[country] || [];
-    return list.map(([name, d]) => ({ name, key: key(d) }));
-  }
+  const selectable = k => k >= todayKey && k >= WINDOW_START && k <= WINDOW_END;
 
   // ---------- State ----------
-  const storageKey = id => `holiday-schedule:${id}`;
-  let store = STORES[0];
-  let saved = {};      // { "YYYY-MM-DD": { reason } } as last saved
-  let draft = {};      // working copy
-  let holidayMap = {}; // key -> name, next 12 months
-  let viewStart = new Date(today.getFullYear(), today.getMonth(), 1);
+  const storageKey = email => `festive-schedule:${email.toLowerCase()}`;
+  const store = {
+    get(email) { try { return JSON.parse(localStorage.getItem(storageKey(email))); } catch { return null; } },
+    set(email, v) { try { localStorage.setItem(storageKey(email), JSON.stringify(v)); } catch {} },
+  };
+  let saved = {}; // { "YYYY-MM-DD": { reason, label? } }
+  let draft = {};
+  let loadedFor = "";
 
-  const isPickupDay = k => store.pickupDays.includes(parse(k).getDay());
-  const isSelectable = k => k >= todayKey && isPickupDay(k);
-
-  function loadStore(id) {
-    store = STORES.find(s => s.id === id);
-    try { saved = JSON.parse(localStorage.getItem(storageKey(id))) || null; } catch { saved = null; }
-    if (!saved) saved = seedFor(store);
-    // drop anything already in the past
-    for (const k of Object.keys(saved)) if (k < todayKey) delete saved[k];
-    draft = structuredClone(saved);
-    holidayMap = {};
-    for (const y of [today.getFullYear(), today.getFullYear() + 1])
-      for (const h of holidaysFor(store.country, y)) holidayMap[h.key] = h.name;
-    render();
-  }
-
-  // Give each demo store something already on its schedule
-  function seedFor(s) {
-    const out = {};
-    const xmas = holidaysFor(s.country, today.getFullYear()).filter(h => h.key.slice(5,7) === "12");
-    for (const h of xmas) if (h.key >= todayKey && s.pickupDays.includes(parse(h.key).getDay())) out[h.key] = { reason: "Public holiday", label: h.name };
-    return out;
-  }
+  const $ = id => document.getElementById(id);
+  const emailEl = $("email");
+  const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
   // ---------- Rendering ----------
-  const $ = id => document.getElementById(id);
+  function render() { renderHolidays(); renderCalendar(); renderSide(); renderSavebar(); }
 
-  function render() { renderCalendar(); renderSide(); renderSavebar(); }
+  function renderHolidays() {
+    $("quick").innerHTML = FESTIVE.map(f => {
+      const ok = selectable(f.key);
+      return `<button class="hol ${draft[f.key] ? "on" : ""}" data-hol="${f.key}" ${ok ? "" : "disabled"} aria-pressed="${!!draft[f.key]}">
+        <b>${f.name}</b><span>${fmt(parse(f.key), { weekday: "long", day: "numeric", month: "short" })}</span></button>`;
+    }).join("");
+  }
 
   function renderCalendar() {
-    const months = [viewStart, new Date(viewStart.getFullYear(), viewStart.getMonth() + 1, 1)];
-    $("range-label").textContent = `${MONTHS[months[0].getMonth()]}${months[0].getFullYear() !== months[1].getFullYear() ? " " + months[0].getFullYear() : ""} – ${MONTHS[months[1].getMonth()]} ${months[1].getFullYear()}`;
-    $("prev").disabled = viewStart <= new Date(today.getFullYear(), today.getMonth(), 1);
-    const html = months.map(m => {
+    const months = [new Date(Y, 11, 1), new Date(Y + 1, 0, 1)];
+    $("range-label").textContent = `December ${Y} – January ${Y + 1}`;
+    $("months").innerHTML = months.map(m => {
       const first = new Date(m.getFullYear(), m.getMonth(), 1);
       const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
       const lead = (first.getDay() + 6) % 7;
@@ -355,77 +329,60 @@
       for (let d = 1; d <= days; d++) {
         const k = key(new Date(m.getFullYear(), m.getMonth(), d));
         const cls = ["day"];
-        const past = k < todayKey, pickup = isPickupDay(k);
-        if (past) cls.push("past"); else if (!pickup) cls.push("no-pickup");
+        const past = k < todayKey, fest = festiveName[k];
+        if (past) cls.push("past");
+        if (fest) cls.push("festive");
         if (k === todayKey) cls.push("today");
         if (draft[k]) cls.push("closed");
         if (draft[k] && !saved[k]) cls.push("unsaved");
         if (!draft[k] && saved[k]) cls.push("removed");
-        const hol = holidayMap[k];
-        const label = [fmt(parse(k), { weekday: "long", day: "numeric", month: "long" }), hol, draft[k] ? "not supplying" : (!pickup ? "no pickup scheduled" : "")].filter(Boolean).join(", ");
-        const disabled = past || !pickup;
-        cells += `<button class="${cls.join(" ")}" data-k="${k}" ${disabled ? "disabled" : ""} aria-pressed="${!!draft[k]}" aria-label="${label}" title="${hol || ""}">${d}${hol ? '<i class="hol"></i>' : ""}</button>`;
+        const label = [fmt(parse(k), { weekday: "long", day: "numeric", month: "long" }), fest, draft[k] ? "not supplying" : ""].filter(Boolean).join(", ");
+        cells += `<button class="${cls.join(" ")}" data-k="${k}" ${past ? "disabled" : ""} aria-pressed="${!!draft[k]}" aria-label="${label}" title="${fest || ""}">${d}${fest ? '<i class="dot"></i>' : ""}</button>`;
       }
       return `<div class="month"><h3>${MONTHS[m.getMonth()]} ${m.getFullYear()}</h3><div class="grid">${cells}</div></div>`;
     }).join("");
-    $("months").innerHTML = html;
   }
 
-  // Group consecutive closed pickup days (skipping non-pickup days) with the same reason
+  // Group consecutive closed days with the same reason
   function ranges(map) {
-    const keys = Object.keys(map).sort();
     const out = [];
-    for (const k of keys) {
+    for (const k of Object.keys(map).sort()) {
       const last = out[out.length - 1];
-      if (last && last.reason === map[k].reason && nextPickupAfter(last.end) === k) { last.end = k; last.days.push(k); }
-      else out.push({ start: k, end: k, reason: map[k].reason, label: map[k].label, days: [k] });
+      if (last && last.reason === map[k].reason && key(addDays(parse(last.end), 1)) === k) { last.end = k; last.days.push(k); }
+      else out.push({ start: k, end: k, reason: map[k].reason, days: [k] });
     }
     return out;
   }
-  function nextPickupAfter(k) {
-    let d = addDays(parse(k), 1);
-    for (let i = 0; i < 7; i++, d = addDays(d, 1)) if (store.pickupDays.includes(d.getDay())) return key(d);
-    return null;
-  }
 
   function renderSide() {
-    const count = Object.keys(draft).length;
-    $("stat-days").textContent = count;
-    $("stat-bags").textContent = count * store.bagsPerDay;
+    const keys = Object.keys(draft).sort();
+    $("stat-days").textContent = keys.length;
+    $("stat-reopen").textContent = keys.length ? fmt(addDays(parse(keys[keys.length - 1]), 1), { day: "numeric", month: "short" }) : "–";
 
-    // Quick-add holidays: next 12 months
-    const horizon = key(addDays(today, 365));
-    const hols = Object.entries(holidayMap).filter(([k]) => k >= todayKey && k <= horizon).sort(([a],[b]) => a < b ? -1 : 1);
-    $("hol-country").textContent = `${COUNTRY_NAMES[store.country]} · next 12 months`;
-    $("quick").innerHTML = hols.map(([k, name]) => {
-      const ok = isPickupDay(k);
-      return `<button class="chip ${draft[k] ? "on" : ""}" data-hol="${k}" ${ok ? "" : "disabled title='No pickup scheduled that day' style='opacity:.45;cursor:default'"} aria-pressed="${!!draft[k]}">${name} <small>${fmt(parse(k), { day: "numeric", month: "short" })}</small></button>`;
-    }).join("");
-
-    // Closure list
     const rs = ranges(draft);
     $("closures").innerHTML = rs.length ? rs.map((r, i) => {
       const when = r.start === r.end ? fmtShort(r.start) : `${fmtShort(r.start)} – ${fmtShort(r.end)}`;
       const n = r.days.length;
+      const names = r.days.map(k => festiveName[k]).filter(Boolean);
       const opts = REASONS.map(x => `<option ${x === r.reason ? "selected" : ""}>${x}</option>`).join("");
-      return `<li><div><div class="when">${when}</div><div class="meta">${n} pickup day${n > 1 ? "s" : ""}${r.label && n === 1 ? " · " + r.label : ""}</div></div>
+      return `<li><div><div class="when">${when}</div><div class="meta">${n} day${n > 1 ? "s" : ""}${names.length ? " · " + names.join(", ") : ""}</div></div>
         <button class="x" data-remove="${i}" aria-label="Remove ${when}">&times;</button>
         <select data-reason="${i}" aria-label="Reason for ${when}">${opts}</select></li>`;
-    }).join("") : `<li class="empty-state" style="border:0">No closures planned. Your store supplies on every regular pickup day.</li>`;
+    }).join("") : `<li class="empty-state">Nothing marked yet. You'll supply as usual through the holidays.</li>`;
     $("closures")._ranges = rs;
 
-    // Payload
     $("payload").textContent = JSON.stringify({
-      storeId: store.id,
+      storeEmail: emailEl.value.trim() || null,
+      season: `${Y}-${Y + 1}`,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       exceptions: rs.map(r => ({ startDate: r.start, endDate: r.end, type: "NO_SUPPLY", reason: r.reason.toUpperCase().replace(/ /g, "_") })),
     }, null, 2);
   }
 
   function diffCount() {
-    const all = new Set([...Object.keys(saved), ...Object.keys(draft)]);
     let n = 0;
-    for (const k of all) if (JSON.stringify(saved[k]) !== JSON.stringify(draft[k])) n++;
+    for (const k of new Set([...Object.keys(saved), ...Object.keys(draft)]))
+      if (JSON.stringify(saved[k]) !== JSON.stringify(draft[k])) n++;
     return n;
   }
   function renderSavebar() {
@@ -434,19 +391,20 @@
     $("savebar-text").textContent = `${n} unsaved change${n === 1 ? "" : "s"}`;
   }
 
-  function toast(msg) {
-    const t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+  function toast(msg, warn) {
+    const t = $("toast"); t.textContent = msg; t.classList.toggle("warn", !!warn); t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2800);
   }
 
   // ---------- Interaction ----------
-  function setDay(k, on, reason = "Store closed", label) {
-    if (!isSelectable(k)) return;
-    if (on) draft[k] = draft[k] || (label ? { reason, label } : { reason });
+  const reasonFor = k => festiveName[k] ? "Public holiday" : "Store closed";
+  function setDay(k, on, reason = reasonFor(k)) {
+    if (!selectable(k)) return;
+    if (on) draft[k] = draft[k] || { reason };
     else delete draft[k];
   }
 
-  // Click + drag selection on the calendar
+  // Click + drag on the calendar
   let drag = null;
   const monthsEl = $("months");
   monthsEl.addEventListener("pointerdown", e => {
@@ -454,9 +412,8 @@
     if (!b || b.disabled) return;
     e.preventDefault();
     const k = b.dataset.k;
-    const on = !draft[k];
-    drag = { on, seen: new Set([k]) };
-    setDay(k, on, holidayMap[k] ? "Public holiday" : "Store closed", holidayMap[k]);
+    drag = { on: !draft[k], seen: new Set([k]) };
+    setDay(k, drag.on);
     render();
   });
   monthsEl.addEventListener("pointermove", e => {
@@ -465,82 +422,91 @@
     const b = el && el.closest && el.closest("button.day");
     if (!b || b.disabled || drag.seen.has(b.dataset.k)) return;
     drag.seen.add(b.dataset.k);
-    setDay(b.dataset.k, drag.on, holidayMap[b.dataset.k] ? "Public holiday" : "Store closed", holidayMap[b.dataset.k]);
+    setDay(b.dataset.k, drag.on);
     render();
   });
   window.addEventListener("pointerup", () => { drag = null; });
-  // Keyboard toggle (pointer events don't fire for Enter/Space)
   monthsEl.addEventListener("keydown", e => {
     const b = e.target.closest("button.day");
     if (!b || !(e.key === "Enter" || e.key === " ")) return;
     e.preventDefault();
     const k = b.dataset.k;
-    setDay(k, !draft[k], holidayMap[k] ? "Public holiday" : "Store closed", holidayMap[k]);
+    setDay(k, !draft[k]);
     render();
     monthsEl.querySelector(`[data-k="${k}"]`)?.focus();
   });
 
-  $("prev").onclick = () => { viewStart = new Date(viewStart.getFullYear(), viewStart.getMonth() - 1, 1); renderCalendar(); };
-  $("next").onclick = () => { viewStart = new Date(viewStart.getFullYear(), viewStart.getMonth() + 1, 1); renderCalendar(); };
-  $("today-btn").onclick = () => { viewStart = new Date(today.getFullYear(), today.getMonth(), 1); renderCalendar(); };
-
   $("quick").addEventListener("click", e => {
     const c = e.target.closest("[data-hol]"); if (!c || c.disabled) return;
     const k = c.dataset.hol;
-    setDay(k, !draft[k], "Public holiday", holidayMap[k]);
-    const d = parse(k); viewStart = new Date(d.getFullYear(), d.getMonth(), 1);
-    if (viewStart < new Date(today.getFullYear(), today.getMonth(), 1)) viewStart = new Date(today.getFullYear(), today.getMonth(), 1);
+    setDay(k, !draft[k], "Public holiday");
     render();
+    $("quick").querySelector(`[data-hol="${k}"]`)?.focus();
   });
+  $("whole-break").onclick = () => {
+    for (let d = new Date(Y, 11, 24); key(d) <= key(new Date(Y + 1, 0, 1)); d = addDays(d, 1)) if (selectable(key(d))) draft[key(d)] = { reason: "Store closed" };
+    render();
+  };
+  $("clear-all").onclick = () => { draft = {}; render(); };
 
   $("closures").addEventListener("click", e => {
     const x = e.target.closest("[data-remove]"); if (!x) return;
-    const r = $("closures")._ranges[+x.dataset.remove];
-    r.days.forEach(k => delete draft[k]);
+    $("closures")._ranges[+x.dataset.remove].days.forEach(k => delete draft[k]);
     render();
   });
   $("closures").addEventListener("change", e => {
     const s = e.target.closest("[data-reason]"); if (!s) return;
-    const r = $("closures")._ranges[+s.dataset.reason];
-    r.days.forEach(k => { draft[k] = { ...draft[k], reason: s.value }; });
+    $("closures")._ranges[+s.dataset.reason].days.forEach(k => { draft[k] = { reason: s.value }; });
     render();
   });
 
-  $("reason").innerHTML = REASONS.map(r => `<option ${r === "Staff holiday" ? "selected" : ""}>${r}</option>`).join("");
-  $("from").min = $("to").min = todayKey;
-  $("from").addEventListener("change", () => { if (!$("to").value || $("to").value < $("from").value) $("to").value = $("from").value; $("to").min = $("from").value; });
+  $("reason").innerHTML = REASONS.map(r => `<option ${r === "Store closed" ? "selected" : ""}>${r}</option>`).join("");
+  const minDate = todayKey > WINDOW_START ? todayKey : WINDOW_START;
+  for (const el of [$("from"), $("to")]) { el.min = minDate; el.max = WINDOW_END; }
+  $("from").addEventListener("change", () => { if (!$("to").value || $("to").value < $("from").value) $("to").value = $("from").value; $("to").min = $("from").value || minDate; });
   $("range-form").addEventListener("submit", e => {
     e.preventDefault();
     const a = $("from").value, b = $("to").value;
     if (!a || !b || b < a) return;
     let n = 0;
-    for (let d = parse(a); key(d) <= b; d = addDays(d, 1)) {
-      const k = key(d);
-      if (isSelectable(k)) { draft[k] = { reason: $("reason").value }; n++; }
-    }
-    viewStart = new Date(parse(a).getFullYear(), parse(a).getMonth(), 1);
+    for (let d = parse(a); key(d) <= b; d = addDays(d, 1)) if (selectable(key(d))) { draft[key(d)] = { reason: $("reason").value }; n++; }
     render();
-    toast(n ? `Added ${n} pickup day${n > 1 ? "s" : ""}` : "No pickup days in that period");
-    e.target.reset(); $("reason").value = "Staff holiday";
+    toast(n ? `Added ${n} day${n > 1 ? "s" : ""}` : "Pick dates between December and January", !n);
+    e.target.reset(); $("reason").value = "Store closed";
+  });
+
+  // Email: load a previously saved schedule for that address
+  function checkEmail(show) {
+    const v = emailEl.value.trim();
+    const ok = validEmail(v);
+    emailEl.classList.toggle("invalid", show && !ok);
+    $("email-err").textContent = show && !ok ? (v ? "That doesn't look like an email address." : "Enter your store account email to save.") : "";
+    return ok;
+  }
+  emailEl.addEventListener("input", () => { if (emailEl.classList.contains("invalid")) checkEmail(true); renderSide(); });
+  emailEl.addEventListener("change", () => {
+    if (!checkEmail(true)) return;
+    const v = emailEl.value.trim().toLowerCase();
+    if (v === loadedFor) return;
+    const existing = store.get(v);
+    if (existing && (!diffCount() || confirm("We found a saved schedule for this email. Load it and replace what you've marked here?"))) {
+      saved = existing; draft = structuredClone(saved); loadedFor = v;
+      render(); toast("Loaded your saved schedule");
+    }
   });
 
   $("save").onclick = () => {
-    try { localStorage.setItem(storageKey(store.id), JSON.stringify(draft)); } catch {}
+    if (!checkEmail(true)) { emailEl.focus(); emailEl.scrollIntoView({ block: "center", behavior: "smooth" }); toast("Add your store email before saving", true); return; }
+    const v = emailEl.value.trim().toLowerCase();
+    store.set(v, draft); loadedFor = v;
     saved = structuredClone(draft);
     render();
-    toast("Holiday schedule saved (demo: stored in this browser)");
+    toast("Festive schedule saved (demo: stored in this browser)");
   };
   $("discard").onclick = () => { draft = structuredClone(saved); render(); };
-
-  const sel = $("store");
-  sel.innerHTML = STORES.map(s => `<option value="${s.id}">${s.name} · ${s.city}</option>`).join("");
-  sel.onchange = () => {
-    if (diffCount() && !confirm("You have unsaved changes. Switch store and discard them?")) { sel.value = store.id; return; }
-    loadStore(sel.value);
-  };
   window.addEventListener("beforeunload", e => { if (diffCount()) { e.preventDefault(); e.returnValue = ""; } });
 
-  loadStore(STORES[0].id);
+  render();
 })();
 </script>
 </body>
